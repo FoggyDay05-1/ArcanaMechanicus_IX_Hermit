@@ -3,6 +3,7 @@
 #include <ESPmDNS.h>
 #include <config.h>
 #include <kame.h>
+#include <hermit.h>
 
 
 String html = R"rawliteral(
@@ -195,6 +196,7 @@ float phase[] =         {0,   0,   0,   0,   0,   0,   0,   0};
 
 void setup() {
     Serial.begin(115200);
+    hermitBegin();
 
     WiFi.mode(WIFI_AP);
     WiFi.softAP(SSID, PASSWORD);

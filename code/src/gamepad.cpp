@@ -3,6 +3,7 @@
 #include <ESPmDNS.h>
 #include <config.h>
 #include <kame.h>
+#include <hermit.h>
 #include <gamepad.h>
 
 
@@ -69,8 +70,14 @@ void handleButton() {
 }
 
 
+void handleStatus() {
+    server.send(200, "application/json", hermitStatusJson());
+}
+
+
 void setup() {
     Serial.begin(115200);
+    hermitBegin();
 
     WiFi.mode(WIFI_AP);
     WiFi.softAP(SSID, PASSWORD);
@@ -85,6 +92,7 @@ void setup() {
     server.on("/", handleRoot);
     server.on("/joystick", handleJoystick);
     server.on("/button", handleButton);
+    server.on("/status", handleStatus);
     server.begin();
 }
 
