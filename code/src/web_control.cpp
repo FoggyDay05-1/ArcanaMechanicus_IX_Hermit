@@ -3,18 +3,13 @@
 #include <ESPmDNS.h>
 #include <web_template.h>
 #include <kame.h>
+#include <hermit.h>
 #include <config.h>
 
 
 Kame robot;
 WebServer server(80);
 String command = "";
-
-int getBatteryPercent() {
-    int raw = analogRead(34);
-    int percent = map(raw, 0, 4095, 0, 100);
-    return percent;
-}
 
 String getBatteryIcon(int percent) {
     if (percent > 80)
@@ -29,18 +24,23 @@ String getBatteryIcon(int percent) {
         return "[█    ]";
 }
 
-String generateHTML(String ip, int batteryPercent) {
+String generateHTML(String ip, float batteryVolts) {
+    int batteryPercent = batteryPercentFromVolts(batteryVolts);
     String html = htmlTemplate;
     html.replace("{{IP}}", ip);
-    html.replace("{{BATT_PERCENT}}", String(batteryPercent));
-    html.replace("{{BATT_ICON}}", getBatteryIcon(batteryPercent));
+    if (batteryPercent < 0) {
+        html.replace("{{BATT_PERCENT}}", "no reading");
+        html.replace("{{BATT_ICON}}", "");
+    } else {
+        html.replace("{{BATT_PERCENT}}", String(batteryPercent) + "% (" + String(batteryVolts, 1) + " V)");
+        html.replace("{{BATT_ICON}}", getBatteryIcon(batteryPercent));
+    }
     return html;
 }
 
 void handleRoot() {
-    int battery = getBatteryPercent();
     String ip = WiFi.softAPIP().toString();
-    server.send(200, "text/html", generateHTML(ip, battery));
+    server.send(200, "text/html", generateHTML(ip, readBatteryVolts()));
 }
 
 void handleCmd() {
@@ -49,6 +49,10 @@ void handleCmd() {
         Serial.println("New command: " + command);
     }
     server.send(200, "text/plain", "OK");
+}
+
+void handleStatus() {
+    server.send(200, "application/json", hermitStatusJson());
 }
 
 void spinner(uint32_t ms) {
@@ -60,7 +64,7 @@ void spinner(uint32_t ms) {
 
 void setup() {
     Serial.begin(115200);
-    pinMode(LED_PIN, OUTPUT);
+    hermitBegin();
 
     WiFi.mode(WIFI_AP);
     WiFi.softAP(SSID, PASSWORD);
@@ -75,13 +79,13 @@ void setup() {
 
     server.on("/", handleRoot);
     server.on("/cmd", handleCmd);
+    server.on("/status", handleStatus);
     server.begin();
 }
 
 void loop() {
     server.handleClient();
     if (command != "") {
-        digitalWrite(LED_PIN, HIGH);
         if (command == "forward") {
             robot.walk(1, 500);
         } else if (command == "left") {
@@ -105,6 +109,5 @@ void loop() {
         } else {
             robot.home();
         }
-        digitalWrite(LED_PIN, LOW);
     }
 }

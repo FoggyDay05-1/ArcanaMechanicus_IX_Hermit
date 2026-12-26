@@ -92,7 +92,7 @@ const char* htmlTemplate = R"rawliteral(
 <body>
     <h1>Kame32 Gamepad</h1>
     <div class="ip">IP address: <strong>{{IP}}</strong></div>
-    <div class="battery">Battery level: <strong>{{BATT_PERCENT}}%</strong></div>
+    <div class="battery">Battery level: <strong>{{BATT_PERCENT}}</strong></div>
 
 
     <div class="gamepad">

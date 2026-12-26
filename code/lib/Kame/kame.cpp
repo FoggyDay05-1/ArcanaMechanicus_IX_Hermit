@@ -23,7 +23,7 @@ void Kame::init(){
     // Init an oscillator for each servo
     for(int i=0; i<8; i++){
         oscillator[i].start();
-        ledcSetup(i, 50, 16);
+        ledcSetup(i, PWM_FREQ, PWM_RESOLUTION);
         ledcAttachPin(board_pins[i], i);
     }
     
