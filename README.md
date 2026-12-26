@@ -1,6 +1,8 @@
 # IX-Hermit
 
 <p align="center">
+  <img src="Screenshot 2026-12-26 194919.png">
+<p align="center">
   Work in Progress
 </p>
 
