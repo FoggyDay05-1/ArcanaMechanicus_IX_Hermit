@@ -36,7 +36,6 @@ The robot opens its own Wi-Fi network. Its name and password are in `code/src/co
 
 - [ ] OLED face
 - [ ] Bigger batteries and a body that fits them
-- [ ] Lantern shell
 
 ## Credits and licence
 
