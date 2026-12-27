@@ -1,30 +1,52 @@
 <h1 align="center">IX-Hermit</h1>
-<p align="center"><b>A small walking robot with four legs, eight servos and a lantern on its back</b></p>
+<p align="center"><b>A small walking robot that listens. Voice recognition on the ESP32-S3 itself, with no cloud</b></p>
 <p align="center">
-  <img src="https://img.shields.io/badge/ESP32-PlatformIO-orange" alt="ESP32, PlatformIO">
-  <img src="https://img.shields.io/badge/Firmware-C%2B%2B-blue" alt="C++">
-  <img src="https://img.shields.io/badge/PCB-KiCad-green" alt="KiCad">
-  <img src="https://img.shields.io/badge/CAD-FreeCAD-lightgrey" alt="FreeCAD">
+  <img src="https://img.shields.io/badge/ESP32--S3-Edge%20AI-orange" alt="ESP32-S3, edge AI">
+  <img src="https://img.shields.io/badge/TinyML-voice%20recognition-red" alt="TinyML voice recognition">
+  <img src="https://img.shields.io/badge/Mic-INMP441-blue" alt="INMP441 microphone">
+  <img src="https://img.shields.io/badge/CAD-3D%20printed-lightgrey" alt="3D printed">
 </p>
 
-<p align="center"><img src="doc/ix-hermit.png" alt="Render of IX-Hermit with a glowing lantern on its back"></p>
+![IX-Hermit in the dark, lit by the lantern hanging from its front](doc/hermit-lit.jpg)
 
-IX-Hermit builds on [Kame32](https://github.com/JavierIH/kame32), an open-source quadruped by Javier Isabel. The plan is to add an OLED face and bigger batteries.
+## The idea
 
-> **Work in progress.** The design files and firmware here are still the original Kame32 ones. The IX-Hermit changes are not in the repo yet.
+Most voice assistants send your speech to a server. IX-Hermit is meant to do everything on board: a tiny neural network on the ESP32-S3 picks out spoken commands from an INMP441 microphone, and the robot acts on them.
 
-## The base robot
+```mermaid
+flowchart LR
+    A["Your voice"] --> B["INMP441<br/>digital mic"]
+    B -- I2S --> C
+    subgraph S3["ESP32-S3, all on the robot"]
+        C["Audio features"] --> D["TinyML model"] --> E["Command"]
+    end
+    E --> F["Eight leg servos"]
+    E --> G["Lantern"]
+```
 
-<p align="center"><img src="doc/kame32.jpg" width="560" alt="An assembled yellow and black Kame32 robot"></p>
+| Part | Job |
+|---|---|
+| **ESP32-S3** | Runs the speech model. Its vector instructions speed up small neural networks |
+| **INMP441** | Digital microphone that sends audio straight to the ESP32-S3 over I2S |
+| **Eight servos** | Two per leg |
+| **Lantern** | Light it by voice |
+
+> **Work in progress.** The code and design files in this repo are still the original Kame32 ones. The voice firmware and new hardware files will be added here.
+
+## The hardware
+
+![Exploded view with the ESP32-S3 on top, then the servo board, electronics deck, battery cells, power converters and lantern](doc/hermit-exploded.jpg)
+
+<p align="center"><em>What sits on the robot's back. The microphone is not in this model yet.</em></p>
+
+![IX-Hermit with the lantern off](doc/hermit.jpg)
+
+## Built on Kame32
+
+The legs and walking gaits come from [Kame32](https://github.com/JavierIH/kame32), an open-source quadruped by Javier Isabel. It can already walk, turn, jump, dance and moonwalk under Wi-Fi control.
+
+<p align="center"><img src="doc/kame32.jpg" width="420" alt="An assembled yellow and black Kame32 robot"></p>
 <p align="center"><em>The original Kame32. Photo from Javier Isabel's project.</em></p>
-
-- Eight SG90 or MG90S servos, two per leg
-- ESP32 on a custom board, driven from a phone or laptop browser over Wi-Fi
-- Walks, turns, jumps, does push-ups, dances and moonwalks
-
-![Eight of the printed parts: body box, cover, brackets, legs, link and foot](doc/printed-parts.png)
-
-<p align="center"><em>The main printed parts, in their MG90S versions</em></p>
 
 | Folder | Contents |
 |---|---|
@@ -32,7 +54,14 @@ IX-Hermit builds on [Kame32](https://github.com/JavierIH/kame32), an open-source
 | [`code/`](code) | PlatformIO firmware |
 | [`pcb/`](pcb) | KiCad project and Gerber files |
 
-## Flash the firmware
+<details>
+<summary><b>See the printed parts</b></summary>
+
+![Eight of the printed parts: body box, cover, brackets, legs, link and foot](doc/printed-parts.png)
+
+</details>
+
+## Flash the base firmware
 
 Install [PlatformIO](https://platformio.org/), connect the ESP32, then run from `code/`:
 
@@ -45,8 +74,11 @@ The robot opens its own Wi-Fi network. Its name and password are in `code/src/co
 
 ## Roadmap
 
+- [ ] INMP441 audio capture on the ESP32-S3
+- [ ] Train and shrink the voice command model
+- [ ] Link commands to gaits and the lantern
+- [ ] New top deck, batteries and lantern
 - [ ] OLED face
-- [ ] Bigger batteries and a body that fits them
 
 ## Credits and licence
 
