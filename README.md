@@ -1,5 +1,5 @@
 <h1 align="center">IX-Hermit</h1>
-<p align="center"><b>A small walking robot that listens. Voice recognition on the ESP32-S3 itself, with no cloud</b></p>
+<p align="center"><b>A small walking robot designed around voice recognition on the ESP32-S3 itself, with no cloud</b></p>
 <p align="center">
   <img src="https://img.shields.io/badge/ESP32--S3-Edge%20AI-orange" alt="ESP32-S3, edge AI">
   <img src="https://img.shields.io/badge/TinyML-voice%20recognition-red" alt="TinyML voice recognition">
@@ -11,7 +11,7 @@
 
 ## The idea
 
-Most voice assistants send your speech to a server. IX-Hermit is meant to do everything on board: a tiny neural network on the ESP32-S3 picks out spoken commands from an INMP441 microphone, and the robot acts on them.
+Most voice assistants send your speech to a server. IX-Hermit is designed to do everything on board: a tiny neural network on the ESP32-S3 picks out spoken commands from an INMP441 microphone, and the robot acts on them.
 
 ```mermaid
 flowchart LR
@@ -31,13 +31,13 @@ flowchart LR
 | **Eight servos** | Two per leg |
 | **Lantern** | Light it by voice |
 
-> **Work in progress.** The code and design files in this repo are still the original Kame32 ones. The voice firmware and new hardware files will be added here.
+> **In this repo:** the Kame32 base code and design files, plus renders of the IX-Hermit design. The voice firmware is not included.
 
 ## The hardware
 
 ![Exploded view with the ESP32-S3 on top, then the servo board, electronics deck, battery cells, power converters and lantern](doc/hermit-exploded.jpg)
 
-<p align="center"><em>What sits on the robot's back. The microphone is not in this model yet.</em></p>
+<p align="center"><em>What sits on the robot's back. The microphone is not shown.</em></p>
 
 ![IX-Hermit with the lantern off](doc/hermit.jpg)
 
@@ -71,14 +71,6 @@ pio run -e gamepad -t upload       # then: drive with the web gamepad
 ```
 
 The robot opens its own Wi-Fi network. Its name and password are in `code/src/config.h`. Change the default password before you use it.
-
-## Roadmap
-
-- [ ] INMP441 audio capture on the ESP32-S3
-- [ ] Train and shrink the voice command model
-- [ ] Link commands to gaits and the lantern
-- [ ] New top deck, batteries and lantern
-- [ ] OLED face
 
 ## Credits and licence
 
