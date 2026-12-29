@@ -28,6 +28,8 @@ flowchart LR
 |---|---|
 | **ESP32-S3** | Runs the speech model. Its vector instructions speed up small neural networks |
 | **INMP441** | Digital microphone that sends audio straight to the ESP32-S3 over I2S |
+| **OLED face** | Small screen for the robot's face |
+| **Two 18650 cells** | Bigger batteries than the original Kame32, to power the ESP32-S3 and the legs |
 | **Eight servos** | Two per leg |
 | **Lantern** | Light it by voice |
 
@@ -37,7 +39,7 @@ flowchart LR
 
 ![Exploded view with the ESP32-S3 on top, then the servo board, electronics deck, battery cells, power converters and lantern](doc/hermit-exploded.jpg)
 
-<p align="center"><em>What sits on the robot's back. The microphone is not shown.</em></p>
+<p align="center"><em>What sits on the robot's back. The microphone and OLED face are not shown.</em></p>
 
 ![IX-Hermit with the lantern off](doc/hermit.jpg)
 
